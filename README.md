@@ -85,6 +85,8 @@ Mở trên điện thoại Chrome/Safari → cho phép Camera → quét thử v�
    | `SLACK_WEBHOOK_CONG_DUC` | Kênh Website công đức (nếu dùng) |
    | `SPREADSHEET_ID` | Ghi đè ID spreadsheet (tuỳ chọn) |
 
+   Hoặc trong editor chạy `setupSlackWebhookReport('https://hooks.slack.com/...')` rồi `testSendSlackKioskReport()`.
+
    **Không** đặt `KIOSK_SECRET_TOKENS` khi dùng Kiosk hiện tại (client không gửi token; nếu set property này, sync sẽ bị từ chối).
 
 5. **Deploy → New deployment → Web app**
