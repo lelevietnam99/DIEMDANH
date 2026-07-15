@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#5C3D2E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Điểm danh PQQ" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Điểm danh — Phật Quang Quyền</title>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand-row">
+        <img class="brand-mark" src="assets/icons/logo-MP-remove-bg.png" width="48" height="48" alt="Logo Phật Quang Quyền" />
+        <p class="brand">Phật Quang Quyền</p>
+      </div>
+      <h1 class="title">Điểm danh tại CLB</h1>
+      <p id="statusLine" class="status" data-state="ready">Sẵn sàng điểm danh</p>
+    </header>
+
+    <main class="main">
+      <section id="scannerPanel" class="scanner-panel">
+        <div class="reader-shell">
+          <span class="reader-corners" aria-hidden="true"></span>
+          <div id="reader" class="reader" aria-label="Camera điểm danh"></div>
+          <p id="feedback" class="feedback" aria-live="polite">Đưa mã QR vào khung quét</p>
+        </div>
+        <p class="count">
+          <span id="todayNum" class="today-num">0</span>
+          <span class="count-label">Võ sinh đã điểm danh hôm nay</span>
+        </p>
+      </section>
+    </main>
+
+    <footer class="actions">
+      <p id="dataStatus" class="data-status" data-state="idle" hidden aria-live="polite"></p>
+      <button type="button" id="btnCameraRetry" class="btn ghost" hidden>Thử lại camera</button>
+      <div class="action-row">
+        <button type="button" id="btnSync" class="btn ghost" disabled>Gửi điểm danh</button>
+        <button type="button" id="btnHardReset" class="btn danger-ghost">Reset thiết bị</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="snackbar" class="snackbar" hidden role="status" aria-live="polite"></div>
+
+  <div
+    id="resetDialog"
+    class="dialog-root"
+    hidden
+    aria-hidden="true"
+  >
+    <div class="dialog-backdrop" data-dialog-dismiss></div>
+    <div
+      class="dialog-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resetDialogTitle"
+      aria-describedby="resetDialogDesc"
+    >
+      <h2 id="resetDialogTitle" class="dialog-title">Xác nhận reset dữ liệu thiết bị?</h2>
+      <div id="resetDialogDesc" class="dialog-body">
+        <p>Toàn bộ dữ liệu điểm danh chưa gửi và trạng thái lưu trên thiết bị hiện tại sẽ bị xóa.</p>
+        <p>Thao tác này không ảnh hưởng đến dữ liệu của các thiết bị khác.</p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="btnResetCancel" class="btn dialog-btn dialog-btn-cancel">Huỷ bỏ</button>
+        <button type="button" id="btnResetConfirm" class="btn dialog-btn dialog-btn-confirm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/html5-qrcode.min.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+*.local
+.env
+.env.*
+credentials.json
+.clasp.json
+apps-script/.clasp.json
+node_modules/
+apps-script/
+docs/
+TODO.md
+tai-lieu-kien-truc-kiosk-diem-danh-pqq.md
+.cursor/
+*.bak
+*.bak.md
