@@ -1,7 +1,7 @@
 /**
  * PQQ Kiosk — Offline-First attendance client.
  * Scan never calls the network. Sync only via:
- * 1) Idle 5 min after last scan
+ * 1) Idle 1 min after last scan (only while page/PWA is alive)
  * 2) Manual «Gửi điểm danh»
  * 3) Browser online again with pending records
  *
@@ -39,8 +39,8 @@
   var BACKOFF_START_MS = 2000;
   var BACKOFF_MAX_MS = 4000;
   var MAX_SYNC_ATTEMPTS = 3;
-  /** Auto-sync after no new scan for this long (only when online + pending). */
-  var IDLE_SYNC_MS = 5 * 60 * 1000;
+  /** Auto-sync after no new scan for this long (page must be alive; online + pending). */
+  var IDLE_SYNC_MS = 1 * 60 * 1000;
   var MANUAL_STAGGER_MAX_MS = 2000;
   var SNACKBAR_MS = 2800;
   var SNACKBAR_FAIL_MS = 4000;
@@ -1322,7 +1322,7 @@
     startDayWatch();
     refreshUi();
     if (loadRecords().length > 0) {
-      // Arm idle countdown for leftover queue (no sync until 5 min quiet / manual / online).
+      // Arm idle countdown for leftover queue (no sync until 1 min quiet / manual / online).
       scheduleIdleSync();
     }
     startScanner();

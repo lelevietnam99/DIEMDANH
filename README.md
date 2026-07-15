@@ -8,7 +8,7 @@ Stack: **PWA (HTML/CSS/Vanilla JS)** + **Google Apps Script** + **Google Sheets*
 
 - Quét QR điểm danh **không cần mạng**; phản hồi ngay trên thiết bị
 - Lưu hàng chờ trên `localStorage`, gửi theo lô khi có mạng
-- Tự gửi sau **5 phút không quét**, khi trình duyệt **online lại**, hoặc khi bấm **Gửi điểm danh**
+- Tự gửi sau **1 phút không quét** (chỉ khi trang/PWA còn mở), khi trình duyệt **online lại**, hoặc khi bấm **Gửi điểm danh**
 - Chống điểm danh trùng trên cùng thiết bị: tối đa **1 lượt / võ sinh / buổi / ngày**
 - Server chống trùng trên `LOG_DIEMDANH` trong cùng ngày (`id` + buổi)
 - Buổi học **Sáng / Chiều / Tối** suy theo giờ máy (múi giờ `Asia/Ho_Chi_Minh`)
@@ -38,7 +38,7 @@ Dữ liệu nghiệp vụ nằm trên một Master Spreadsheet (các tab: `LOG_D
 
 1. **Quét QR** — Client chỉ ghi `localStorage`. Không gọi mạng tại thời điểm quét.
 2. **Dedup thiết bị** — Cùng `ID` + buổi (`Sang`|`Chieu`|`Toi`) trong ngày VN chỉ chấp nhận một lần trên máy đó.
-3. **Batch sync** — Khi idle 5 phút / online lại / bấm gửi: POST một gói JSON `{ session, records: [...] }` lên Web App.
+3. **Batch sync** — Khi idle **1 phút** (trang còn sống) / online lại / bấm gửi: POST một gói JSON `{ session, records: [...] }` lên Web App.
 4. **Server ghi staging** — `doPost` dùng `LockService` + `setValues` ghi vào `LOG_DIEMDANH`. Trùng trong ngày → bỏ qua; thiếu CLB → giữ lại trên máy để sửa/quét lại.
 5. **Retry** — Tối đa 3 lần, backoff 2s → 4s. Thất bại thì **không xóa** hàng chờ local.
 6. **Job 23:59** — Archive an toàn (verify số dòng) → cộng điểm chuyên cần tháng → clear `LOG_DIEMDANH` → Slack. Chạy một lần / ngày (idempotent).
@@ -148,7 +148,7 @@ Repo riêng / path project: Service Worker đã khớp đường dẫn theo tên
 | Cơ chế | Chi tiết |
 | :--- | :--- |
 | Offline-first | Quét không gọi mạng; chỉ sync theo batch |
-| Sync tự động | Idle 5 phút; sự kiện `online`; không poll theo phút |
+| Sync tự động | Idle **1 phút khi trang sống**; sự kiện `online`; không chạy nền khi đóng tab/PWA |
 | Retry sync | Tối đa 3 lần; backoff 2s → 4s; lỗi thì giữ local |
 | Dedup thiết bị | 1 chấp nhận / `ID` / buổi / ngày VN |
 | Dedup server | Không insert trùng `id\|session` trong batch hoặc đã có trên `LOG` hôm nay |

@@ -3,7 +3,7 @@
  * Does not clear localStorage on update.
  * Shell assets (HTML/CSS/JS): stale-while-revalidate so deploys refresh after CACHE_NAME bump.
  */
-var CACHE_NAME = 'pqq-kiosk-v18';
+var CACHE_NAME = 'pqq-kiosk-v19';
 var PRECACHE = [
   './',
   './index.html',
